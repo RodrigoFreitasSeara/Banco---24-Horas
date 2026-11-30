@@ -4,10 +4,11 @@ Projeto: Banco 24 Horas
 Linguagem de Programação 3 (LP3) - Universidade Estadual de Santa Cruz (UESC)
 """
 from interface import cli
-from entrada import ler_opcao
+from entrada import Entrada
 
 
 def main() -> None:
+    entrada = Entrada()
     while True:
         print("\n" + "=" * 60)
         print("          BANCO 24 HORAS - SISTEMA BANCÁRIO INTEGRADO")
@@ -24,7 +25,7 @@ def main() -> None:
         print("=" * 60)
         print("Selecione uma opção: ", end="")
 
-        match ler_opcao():
+        match entrada.ler_opcao():
             case 1:
                 cli.interface_login()
             case 2:

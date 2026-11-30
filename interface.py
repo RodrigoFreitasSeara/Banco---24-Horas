@@ -4,19 +4,14 @@ from cliente import Cliente
 from conta import Conta
 from controladora import BancoControlador, control
 from solicitacao import Solicitacao, Status
-from entrada import (
-    ler_dados_cliente,
-    ler_cpf_senha,
-    ler_cpf_cliente,
-    ler_opcao,
-    ler_valor,
-)
+from entrada import Entrada
 
 
 class Cli:
     def __init__(self, controlador: BancoControlador):
         """Esse objeto recebe uma instância da classe controladora para interagir com o sistema."""
         self.ctrl = controlador
+        self.entrada = Entrada()
 
     # =========================================================================
     # INTERFACES PÚBLICAS
@@ -26,9 +21,9 @@ class Cli:
         """Portal de entrada do Cliente (Login ou Novo Cadastro)."""
         while True:
             self._print_menu_login()
-            match ler_opcao():
+            match self.entrada.ler_opcao():
                 case 1:
-                    cpf, senha = ler_cpf_senha()
+                    cpf, senha = self.entrada.ler_cpf_senha()
                     cliente = self.ctrl.autenticar_cliente(cpf, senha)
                     if cliente is None:
                         print("\nCPF ou senha inválidos.")
@@ -38,7 +33,7 @@ class Cli:
                     self.interface_cliente(cliente)
                 case 2:
                     try:
-                        cliente = ler_dados_cliente()
+                        cliente = self.entrada.ler_dados_cliente()
                         self.ctrl.cadastrar_cliente(cliente)
                         print("\nCadastro realizado com sucesso!")
                         self.interface_cliente(cliente)
@@ -72,11 +67,11 @@ class Cli:
 
         while True:
             self._print_menu_gerente()
-            match ler_opcao():
+            match self.entrada.ler_opcao():
                 case 1:
                     print("\n--- Cadastro de Cliente ---")
                     try:
-                        cliente = ler_dados_cliente()
+                        cliente = self.entrada.ler_dados_cliente()
                         self.ctrl.cadastrar_cliente(cliente)
                         print(f"\nCliente {cliente.nome} cadastrado com sucesso!")
                     except ValueError as erro:
@@ -97,7 +92,7 @@ class Cli:
 
                 case 3:
                     print("\n--- Remoção Segura de Cliente ---")
-                    cpf = ler_cpf_cliente("\tInforme o CPF do cliente: ")
+                    cpf = self.entrada.ler_cpf_cliente("\tInforme o CPF do cliente: ")
                     try:
                         confirm = input(f"\tConfirma a remoção do cliente de CPF {cpf}? [S/N]: ").strip().lower()
                         if confirm == "s":
@@ -143,7 +138,7 @@ class Cli:
             print("0. Desconectar")
             print("> ", end="")
 
-            match ler_opcao():
+            match self.entrada.ler_opcao():
                 case 1:
                     try:
                         sol = self.ctrl.solicitar_abertura_conta(cliente)
@@ -168,7 +163,7 @@ class Cli:
                 print(f"[{idx}] Conta nº {c.numeroConta} - Saldo: R$ {float(c.saldo):.2f}")
             print("[0] Desconectar")
             print("> ", end="")
-            op = ler_opcao()
+            op = self.entrada.ler_opcao()
             if op is None or op == 0 or op > len(contas):
                 return
             conta_ativa = contas[op - 1]
@@ -185,13 +180,13 @@ class Cli:
             print("0. Desconectar (Logout)")
             print("> ", end="")
 
-            match ler_opcao():
+            match self.entrada.ler_opcao():
                 case 1:
                     conta_ativa.extrato()
 
                 case 2:
                     try:
-                        valor = ler_valor("\tInforme o valor a depositar (R$): ")
+                        valor = self.entrada.ler_valor("\tInforme o valor a depositar (R$): ")
                         self.ctrl.realizar_deposito(conta_ativa, valor)
                         print(f"\nDepósito de R$ {valor:.2f} realizado com sucesso!")
                     except ValueError as erro:
@@ -199,7 +194,7 @@ class Cli:
 
                 case 3:
                     try:
-                        valor = ler_valor("\tInforme o valor a sacar (R$): ")
+                        valor = self.entrada.ler_valor("\tInforme o valor a sacar (R$): ")
                         self.ctrl.realizar_saque(conta_ativa, valor)
                         print(f"\nSaque de R$ {valor:.2f} concluído com sucesso!")
                     except ValueError as erro:
@@ -217,7 +212,7 @@ class Cli:
                             print("\nConta de destino não encontrada.")
                             continue
 
-                        valor = ler_valor(f"\tValor a transferir para {destino.titular.nome} (R$): ")
+                        valor = self.entrada.ler_valor(f"\tValor a transferir para {destino.titular.nome} (R$): ")
                         self.ctrl.realizar_transferencia(conta_ativa, destino, valor)
                         print(f"\nTransferência de R$ {valor:.2f} realizada com sucesso para Conta {destino.numeroConta} ({destino.titular.nome})!")
                     except ValueError as erro:
