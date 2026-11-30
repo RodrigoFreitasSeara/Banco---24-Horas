@@ -1,6 +1,6 @@
 # Banco 24 Horas — Sistema Bancário Integrado
 
-Sistema bancário completo orientado a objetos para terminal CLI, desenvolvido para a disciplina de **Linguagem de Programação 3 (LP3)** do curso de Ciência da Computação **Universidade Estadual de Santa Cruz (UESC)**.
+Sistema bancário completo orientado a objetos com interface gráfica (`tkinter.ttk`) e terminal CLI como fallback, desenvolvido para a disciplina de **Linguagem de Programação 3 (LP3)** do curso de Ciência da Computação **Universidade Estadual de Santa Cruz (UESC)**.
 
 ---
 
@@ -16,7 +16,7 @@ Sistema bancário completo orientado a objetos para terminal CLI, desenvolvido p
 ## 🎯 Objetivo e Diretrizes Acadêmicas
 
 O projeto tem como objetivo exercitar conceitos avançados de **Programação Orientada a Objetos (POO)** e fluxo transacional:
-- **Modelagem Orientada a Objetos:** Classes de domínio com encapsulamento rigoroso, agregação, composição, relacionamentos bidirecionais (`Cliente` $\leftrightarrow$ `Conta`), sobrecarga de operadores (`__eq__`, `__hash__`) e separação em camadas (Domínio, Repositórios, Fachada Controladora e View CLI).
+- **Modelagem Orientada a Objetos:** Classes de domínio com encapsulamento rigoroso, agregação, composição, relacionamentos bidirecionais (`Cliente` $\leftrightarrow$ `Conta`), sobrecarga de operadores (`__eq__`, `__hash__`) e separação em camadas (Domínio, Repositórios, Fachada Controladora e Views CLI/GUI).
 - **Persistência Estrita em Disco (Serialização):** Todo o estado do banco é armazenado em disco utilizando exclusivamente a biblioteca padrão `pickle`, com gravação atômica (`os.replace`) contra corrupção de arquivos.
 - **Sem Banco Relacional e Sem Rede:** Conforme as restrições da disciplina, o sistema não utiliza SQLite, SQL externo ou comunicação via rede/sockets.
 
@@ -36,6 +36,7 @@ Banco---24-Horas/
 │
 ├── controladora.py          # BancoControlador (Camada de Serviço / Fachada de Aplicação)
 ├── interface.py             # Classe Cli (Camada de Apresentação e Menus do Usuário)
+├── interface_grafica.py     # Classe InterfaceGrafica (Widgets ttk + mesma fachada)
 ├── entrada.py               # Sanitização e leitura de dados no terminal
 ├── persistencia.py          # Agregado Raiz Banco e gerenciador de persistência atômica
 │
@@ -71,14 +72,25 @@ Banco---24-Horas/
 
 ### Pré-requisitos
 - **Python 3.10+** (Testado e homologado no Python 3.14).
-- Nenhuma dependência externa necessária (utiliza exclusivamente a biblioteca padrão do Python).
+- **tkinter e tkinter.ttk** - GUI baseada na biblioteca padrão do Python (Tcl/Tk). Requer o backend Tk instalado no sistema operacional. Ex: pacote `python3-tk` no Ubuntu.
+- Nenhuma biblioteca externa necessária (utiliza exclusivamente a biblioteca padrão do Python).
 
-### Execução Linux, macOS e demais sistemas POSIX
+
+### Interface gráfica (padrão)
+Linux, macOS e demais sistemas POSIX:
 ```bash
 python3 main.py
 ```
 
-### Execução Windows
+Windows:
 ```cmd
 py main.py
 ```
+
+### Modo terminal (CLI)
+Passe a flag `--headless` para forçar o CLI:
+```bash
+python3 main.py --headless
+```
+
+O CLI também entra automaticamente como fallback se o módulo `tkinter` não estiver disponível ou se não houver display gráfico.

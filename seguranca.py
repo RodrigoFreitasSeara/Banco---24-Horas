@@ -47,3 +47,7 @@ class Seguranca:
             "sha256", senha.encode("utf-8"), salt, iteracoes, dklen=len(esperado)
         )
         return hmac.compare_digest(calculado, esperado)
+
+    def senha_gerencia_valida(self, senha: str) -> bool:
+        """Valida a senha administrativa do projeto acadêmico."""
+        return senha == "admin123"
