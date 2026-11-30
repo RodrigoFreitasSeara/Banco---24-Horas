@@ -1,15 +1,12 @@
-"""Interface desktop do Banco 24 Horas, conectada à controladora do projeto."""
-
 import re
-import tkinter as tk
 from decimal import Decimal
-from tkinter import messagebox, simpledialog, ttk
 
 from cliente import Cliente
 from conta import Conta
 from controladora import BancoControlador, control
 from solicitacao import Status
 from seguranca import Seguranca
+from exececoes import IndisponivelGrafica
 
 class Pixel: 
     MARINHO = "#0A1733"
@@ -29,16 +26,19 @@ PaddingTipo = (
     | tuple[int, int, int, int]
 )
 
-class IndisponivelGrafica(Exception):
-    """Sinaliza que o ambiente não conseguiu criar a janela Tk."""
-
+# Trata possíveis erros de importação do tkinter
+try:
+    import tkinter as tk
+    from tkinter import ttk, messagebox, simpledialog
+except ImportError as erro:
+    raise IndisponivelGrafica(f"Tkinter não instalado no ambiente ({erro})") from erro
 
 class InterfaceGrafica(tk.Tk):
     def __init__(self, controlador: BancoControlador = control):
         try:
             super().__init__()
         except tk.TclError as erro:
-            raise IndisponivelGrafica(str(erro)) from erro
+            raise IndisponivelGrafica(f"Ambiente sem servidor gráfico disponível ({erro})") from erro
 
         self.ctrl = controlador
         self.cliente: Cliente | None = None

@@ -1,12 +1,10 @@
-"""
-Ponto de Entrada Central e Orquestrador Unificado
-Projeto: Banco 24 Horas
-Linguagem de Programação 3 (LP3) - Universidade Estadual de Santa Cruz (UESC)
-"""
+#!/usr/bin/python3
+
 import sys
 
 from interface_cli import Cli
 from entrada import Entrada
+from exececoes import IndisponivelGrafica
 
 
 def main() -> None:
@@ -15,24 +13,17 @@ def main() -> None:
         Cli().executar()
         return
 
-    # Erro de importação do tkinter
+    # Tenta iniciar a interface gráfica ou usa a cli se der errado 
     try:
-        from interface_grafica import IndisponivelGrafica, InterfaceGrafica
-    except ImportError:
-        print("Aviso: Não foi possível importar o tkinter.")
-        print("Verifique a disponibilidade do backend Tk no seu sistema operacional.")
+        from interface_grafica import InterfaceGrafica
+        InterfaceGrafica().executar()
+        return
+    except IndisponivelGrafica as erro:
+        print("Não foi possível iniciar a interface gráfica:")
+        print(erro)
         print("Executando no modo terminal...\n")
         Cli().executar()
         return
-
-    # Erro interno
-    try:
-        InterfaceGrafica().executar()
-    except IndisponivelGrafica as erro:
-        print(f"Não foi possível iniciar a interface gráfica: {erro}")
-        print("Executando no modo terminal...\n")
-        Cli().executar()
-
 
 if __name__ == "__main__":
     main()
