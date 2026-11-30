@@ -8,7 +8,7 @@ from entrada import Entrada
 
 
 class Cli:
-    def __init__(self, controlador: BancoControlador):
+    def __init__(self, controlador: BancoControlador = control):
         """Esse objeto recebe uma instância da classe controladora para interagir com o sistema."""
         self.ctrl = controlador
         self.entrada = Entrada()
@@ -307,6 +307,31 @@ class Cli:
               "0. Sair\n"
               "> ", end="")
 
+    def executar(self) -> None:
+        entrada = Entrada()
+        while True:
+            print("\n" + "=" * 60)
+            print("          BANCO 24 HORAS - SISTEMA BANCÁRIO INTEGRADO")
+            print("    Linguagem de Programação 3 - UESC (Ilhéus - Bahia)")
+            print("=" * 60)
+            print("Integrantes do Grupo:")
+            print("  • Rafael Mota          • Arthur de Carvalho")
+            print("  • André Felipe         • Rodrigo Freitas")
+            print("  • Amanda Lopes")
+            print("-" * 60)
+            print("1. Portal do Cliente (Login / Cadastro / Transações)")
+            print("2. Portal da Gerência (Aprovações / Contas / Gestão)")
+            print("0. Encerrar o Sistema")
+            print("=" * 60)
+            print("Selecione uma opção: ", end="")
 
-# Objeto global a ser utilizado nos pontos de entrada
-cli = Cli(control)
+            match entrada.ler_opcao():
+                case 1:
+                    self.interface_login()
+                case 2:
+                    self.interface_gerente()
+                case 0:
+                    print("\nEncerrando o Banco 24 Horas. Obrigado por utilizar nossos serviços!")
+                    break
+                case _:
+                    print("\nOpção inválida! Escolha 1, 2 ou 0.")
