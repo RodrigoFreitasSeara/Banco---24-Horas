@@ -1,12 +1,15 @@
 from __future__ import annotations
 import re
 from typing import TYPE_CHECKING
-from seguranca import gerar_hash_senha, verificar_senha
+from seguranca import Seguranca
 
 if TYPE_CHECKING:
     from conta import Conta
 
 class Cliente:
+    # Atributo de classe: compartilhado, não é gravado no pickle de cada cliente
+    _seguranca = Seguranca()
+
     def __init__(self, nome: str, cpf: str, telefone: str, email: str, senha: str):
         # atribuindo sem apara que o python valide o objeto na criaçao
         self.nome = nome
@@ -68,10 +71,10 @@ class Cliente:
     def definir_senha(self, senha: str):
         if len(senha) < 6:
             raise ValueError("A senha deve ter pelo menos 6 caracteres para a segurança do banco.")
-        self._senha_hash = gerar_hash_senha(senha)
+        self._senha_hash = self._seguranca.gerar_hash_senha(senha)
 
     def verificar_senha(self, senha: str) -> bool:
-        return verificar_senha(senha, self._senha_hash)
+        return self._seguranca.verificar_senha(senha, self._senha_hash)
 
     #  CONTAS ASSOCIADAS
     @property
