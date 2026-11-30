@@ -5,6 +5,7 @@ from conta import Conta
 from controladora import BancoControlador, control
 from solicitacao import Solicitacao, Status
 from entrada import Entrada
+from seguranca import Seguranca
 
 
 class Cli:
@@ -61,7 +62,7 @@ class Cli:
         """Portal Administrativo da Gerência."""
         # Proteção administrativa simples
         senha = getpass("\nInforme a senha de administrador: ")
-        if senha != "admin123":
+        if not Seguranca().senha_gerencia_valida(senha):
             print("Acesso negado! Senha administrativa incorreta.")
             return
 
