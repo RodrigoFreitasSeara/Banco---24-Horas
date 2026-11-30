@@ -79,7 +79,7 @@ class Cli:
 
                 case 2:
                     print("\n--- Abertura de Conta ---")
-                    cpf = ler_cpf_cliente("\tInforme o CPF do cliente: ")
+                    cpf = self.entrada.ler_cpf_cliente("\tInforme o CPF do cliente: ")
                     cliente = self.ctrl.obter_cliente(cpf)
                     if cliente is None:
                         print("\nCliente não encontrado.")
